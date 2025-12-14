@@ -3,47 +3,90 @@ let userEmail = document.getElementById("userEmail")
 let password = document.getElementById("confirmedPassword")
 let userAge = document.getElementById("age")
 
+ 
 
-function userRegistration(){
+function userNameVerify(){
     // fullName, email, password, confirmPassword, Age
+    let isValid = false
 
-    let fullName = prompt("ENTER YOUR FULL NAME: ")
-    if (fullName.length < 2){
-        alert('FULL NAME MUST BE AT LEAST 2 CHARACTERS LONG.')
-    }
-    else{
-        console.log(fullName)
-        userName.innerHTML = fullName
-    }
+    while(!isValid){
+        let fullName = prompt("ENTER YOUR FULL NAME: ")
 
-    let myEmail = prompt("ENTER YOUR EMAIL ADDRESS")
-    if(!myEmail.includes("@")){
-        alert("enter a valid email address")
-    }
-    else{
-        console.log(myEmail)
-        userEmail.innerHTML = myEmail
-    }
+        if (fullName === null || fullName.trim().length < 2 || fullName.trim() === " ") {
+            alert("Please enter your full name.");
+            continue; 
+        }
 
-    let initialPassword = prompt('enter your Password')
-    let confirmPassword = prompt("enter your password again")
+        else {
+            userName.innerHTML = fullName
+            isValid = true;
+            }
+        }
+}
 
-    if (confirmPassword === initialPassword){
-    console.log("Password accepted")
-    password.innerHTML = confirmPassword
-    }
-    else{
-        alert('reconfirm your password')
-    }
+function emailVerify(){
+    let isValid = false
 
-    let age = prompt("Enter your age")
-    if(+age <18){
-        alert(" User cannot be less than 18 years of age")
-    }
-    else{
-        console.log(age)
-        userAge.innerHTML = age
+    while(!isValid){
+        let myEmail = prompt("ENTER YOUR EMAIL ADDRESS : ")
+
+        if (myEmail === null || !myEmail.includes("@")) {
+            alert("Please enter a valid email.");
+            continue; 
+        }
+
+        else {
+            userEmail.innerHTML = myEmail
+            isValid = true;
+        }
     }
 }
 
-userRegistration()
+function ageVerify(){
+    let isValid = false
+
+    while(!isValid){
+        let age = prompt("Enter your age")
+         if(+age === "null" || + age < 18 || age === " "){
+            alert(" User cannot be less than 18 years of age")
+            continue
+        }
+        else{
+            userAge.innerHTML = age
+            isValid = true
+         }
+    }  
+    }
+
+    function passWord(){
+        let isValid = false
+
+        while(!isValid){
+            let initialPassword = prompt("Enter a Password. Note that Password must be eight characters")
+
+            if(initialPassword === null || initialPassword.length < 8 || initialPassword === ""){
+                alert("Please enter your full name.");
+                continue; 
+            }
+            else{
+                console.log("this is the final step")
+                isValid = true
+            }
+
+            let confirmPassword = prompt("Almost done. Please reenter your password")
+            if (confirmPassword === initialPassword){
+                console.log("Password accepted")
+                alert("ALL DONE. WELCOME")
+            }
+            else{
+                alert("please reconfirm that")
+            }
+        }
+    }        
+
+
+
+userNameVerify()
+emailVerify()
+ageVerify()
+passWord()
